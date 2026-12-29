@@ -75,7 +75,8 @@ for (const lesson of lessons) {
     const original = plain ? block : block.text;
     if (!original) return [block];
     let text = i === 0 ? original.replace(opening,'').trimStart() : original;
-    if (i >= all.length-6) text = text.replace(closing,'').trimEnd();
+    if (i >= all.length-6) text = text.replace(closing,'').trimEnd()
+      .replace(/^以上就是这一讲的全部内容，也欢迎你转发给身边的朋友。$/, '');
     if (text === original) return [block];
     return text ? [plain ? text : {...block,text}] : [];
   });
