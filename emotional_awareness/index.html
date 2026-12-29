@@ -65,7 +65,22 @@ article .prose{font-family:"Songti SC","Noto Serif CJK SC","STSong","Source Han 
 <script>
 'use strict';
 const course = JSON.parse(document.getElementById('course-data').textContent);
-const lessons = course.lessons;
+const lessons = course.lessons; 
+// Trim only course greetings and sign-offs before display and search.
+for (const lesson of lessons) {
+  const opening = /^(?:你好，)?(?:我是王路，)?欢迎来到(?:加餐的)?《(?:深度思考日课|金刚经|心经|情绪觉知)》(?:课)?(?:，我是王路)?。/;
+  const closing = /(?:以上就是这一讲的全部内容[。，])?(?:我是王路，(?:我们(?:下一讲再见|明天再见|课程里见)|我在课程里等你|感谢大家)|(?:好，)?(?:今天就聊到这儿，|(?:今天的回答|今天的问答|问答)就到这里，|问题就回答到这里[，。])?(?:我们)?(?:下一讲再见|下周再见|下周继续正课|明天见))。$|以上就是这一讲的全部内容。$/;
+  lesson.body = lesson.body.flatMap((block,i,all) => {
+    const plain = typeof block === 'string';
+    const original = plain ? block : block.text;
+    if (!original) return [block];
+    let text = i === 0 ? original.replace(opening,'').trimStart() : original;
+    if (i >= all.length-6) text = text.replace(closing,'').trimEnd();
+    if (text === original) return [block];
+    return text ? [plain ? text : {...block,text}] : [];
+  });
+}
+
 const modules = course.modules;
 const byId = new Map(lessons.map(lesson => [lesson.id, lesson]));
 const $ = id => document.getElementById(id);
@@ -157,7 +172,7 @@ function renderHome() {
 function renderParagraph(text,index) {
   if(/^最后[，,]/.test(text) && /总结/.test(text))return '<h2>'+highlight(text,state.query)+'</h2>';
   if(/^(?:第一[，,、]|第二[，,、]|第三[，,、])/.test(text) && text.length<40)return '<h2>'+highlight(text,state.query)+'</h2>';
-  const className=index===0?'opening':/^(?:以上就是这一讲|我是王路，我们下|今天的回答就到|今天的问答就到)/.test(text)?'closing':/^\d+[.、]/.test(text)?'summary-point':'';
+  const className=/^(?:以上就是这一讲|我是王路，我们下|今天的回答就到|今天的问答就到)/.test(text)?'closing':/^\d+[.、]/.test(text)?'summary-point':'';
   return '<p'+(className?' class="'+className+'"':'')+'>'+highlight(text,state.query)+'</p>';
 }
 function commentsHtml(lesson) {
