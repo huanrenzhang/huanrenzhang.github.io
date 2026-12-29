@@ -53,7 +53,7 @@ article .prose{font-family:"Songti SC","Noto Serif CJK SC","STSong","Source Han 
 <div id="app">
 <header class="toolbar">
 <button class="mobile-menu" id="menuToggle" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>目录</button>
-<a href="#catalog" class="toolbar-title" id="toolbarTitle">深度思考 · 阅读版</a>
+<a href="#catalog" class="toolbar-title" id="toolbarTitle">深度思考</a>
 <div class="tools" aria-label="阅读设置">
 <button id="smaller" class="tool font-button" aria-label="缩小字号" title="缩小字号">A−</button>
 <button id="larger" class="tool font-button" aria-label="放大字号" title="放大字号">A＋</button>
@@ -139,10 +139,10 @@ function renderToc(query=''){
  $('navCount').textContent=q?count+' 篇匹配':lessons.length+' 篇';
  $('readCount').textContent='已读 '+state.read.size+' / '+lessons.length;
 }
-function footer(){return '<footer class="page-footer">王路 · 深度思考日课<br>课程正文按原 PDF 转排 · 阅读进度保存在当前浏览器<br><a href="../emotional_awareness/">另一本阅读页 · 情绪觉知100讲 ↗</a></footer>';}
+function footer(){return '<footer class="page-footer">王路 · 深度思考日课<br><a href="../emotional_awareness/">情绪觉知100讲 ↗</a></footer>';}
 function renderHome(){
  state.active=null;state.query='';
- document.title='王路 · 深度思考日课';$('toolbarTitle').textContent='深度思考 · 阅读版';
+ document.title='王路 · 深度思考日课';$('toolbarTitle').textContent='深度思考';
  const last=state.lastId?byId.get(state.lastId):null;
  const chars=(lessons.reduce((sum,l)=>sum+l.characters,0)/10000).toFixed(1);
  const catalog=groups.map((g,i)=>'<details class="catalog-group" '+(i<2?'open':'')+'><summary><span>'+esc(g.title)+'</span><small>'+(g.end-g.start+1)+' 篇</small></summary>'+lessons.filter(l=>l.number>=g.start&&l.number<=g.end).map(l=>'<a class="catalog-row" href="#lesson-'+l.id+'"><span class="catalog-left"><span class="catalog-number">'+(l.number?l.id:'序')+'</span><span class="catalog-name">'+esc(l.title)+'</span></span><span class="catalog-arrow" aria-hidden="true">→</span></a>').join('')+'</details>').join('');
