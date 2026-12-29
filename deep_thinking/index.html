@@ -77,7 +77,12 @@ for (const lesson of lessons) {
     const original = plain ? block : block.text;
     if (!original) return [block];
     let text = i === 0 ? original.replace(opening,'').trimStart() : original;
-    if (i >= all.length-6) text = text.replace(closing,'').trimEnd();
+    if (i >= all.length-6) {
+      text = text.replace(closing,'').trimEnd()
+        .replace(/^想邀请你来分享一下自己的经验：\s*/, '')
+        .replace(/欢迎(?:在留言区分享你的(?:经验和思考|结果和思考|经验|思考|观察)|你把实验结果和你的思考写在留言区)，我们一起交流。\s*(?:也欢迎你把这篇文章分享给(?:你)?身边(?:爱思考)?的朋友。)?$/, '')
+        .trimEnd();
+    }
     if (text === original) return [block];
     return text ? [plain ? text : {...block,text}] : [];
   });
