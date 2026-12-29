@@ -67,7 +67,22 @@ article .prose{font-family:"Songti SC","Noto Serif CJK SC","STSong","Source Han 
 <script>
 'use strict';
 const course=JSON.parse(document.getElementById('course-data').textContent);
-const lessons=course.lessons;
+const lessons=course.lessons; 
+// Trim only course greetings and sign-offs before display and search.
+for (const lesson of lessons) {
+  const opening = /^(?:你好，)?(?:我是王路，)?欢迎来到(?:加餐的)?《(?:深度思考日课|金刚经|心经|情绪觉知)》(?:课)?(?:，我是王路)?。/;
+  const closing = /(?:以上就是这一讲的全部内容[。，])?(?:我是王路，(?:我们(?:下一讲再见|明天再见|课程里见)|我在课程里等你|感谢大家)|(?:好，)?(?:今天就聊到这儿，|(?:今天的回答|今天的问答|问答)就到这里，|问题就回答到这里[，。])?(?:我们)?(?:下一讲再见|下周再见|下周继续正课|明天见))。$|以上就是这一讲的全部内容。$/;
+  lesson.body = lesson.body.flatMap((block,i,all) => {
+    const plain = typeof block === 'string';
+    const original = plain ? block : block.text;
+    if (!original) return [block];
+    let text = i === 0 ? original.replace(opening,'').trimStart() : original;
+    if (i >= all.length-6) text = text.replace(closing,'').trimEnd();
+    if (text === original) return [block];
+    return text ? [plain ? text : {...block,text}] : [];
+  });
+}
+
 const byId=new Map(lessons.map(lesson=>[lesson.id,lesson]));
 const $=id=>document.getElementById(id);
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -142,7 +157,7 @@ function renderLesson(id){
  $('toolbarTitle').textContent='深度思考 / '+label(lesson);
  document.title=label(lesson)+' · '+lesson.title+'｜深度思考';
  const back=state.query?'<a class="secondary search-back" href="#search='+encodeURIComponent(state.query)+'">← 返回搜索结果</a>':'';
- $('main').innerHTML=back+'<article id="article"><header class="article-head"><p class="eyebrow">'+esc(label(lesson))+' · 王路</p><h1>'+esc(lesson.title)+'</h1><div class="article-meta"><span>'+esc(lesson.date)+'</span><span>约 '+Math.max(1,Math.round(lesson.characters/450))+' 分钟</span></div></header><div class="prose">'+lesson.body.map(blockHtml).join('')+'</div></article><div class="endbar"><button class="read-toggle" id="readToggle" aria-pressed="'+state.read.has(id)+'">'+(state.read.has(id)?'✓ 已读':'标为已读')+'</button><a class="top-link" href="#lesson-'+id+'" id="backTop">回到本讲开头 ↑</a></div><nav class="chapter-nav" aria-label="前后课文">'+(prev?'<a href="#lesson-'+prev.id+'"><small>← 上一篇 · '+esc(label(prev))+'</small><span>'+esc(prev.title)+'</span></a>':'<a href="#catalog"><small>← 返回</small><span>全课目录</span></a>')+(next?'<a href="#lesson-'+next.id+'"><small>下一篇 · '+esc(label(next))+' →</small><span>'+esc(next.title)+'</span></a>':'<a href="#catalog"><small>返回 →</small><span>全课目录</span></a>')+'</nav>'+footer();
+ $('main').innerHTML=back+'<article id="article"><header class="article-head"><p class="eyebrow">'+esc(label(lesson))+'</p><h1>'+esc(lesson.title)+'</h1><div class="article-meta"><span>'+esc(lesson.date)+'</span><span>约 '+Math.max(1,Math.round(lesson.characters/450))+' 分钟</span></div></header><div class="prose">'+lesson.body.map(blockHtml).join('')+'</div></article><div class="endbar"><button class="read-toggle" id="readToggle" aria-pressed="'+state.read.has(id)+'">'+(state.read.has(id)?'✓ 已读':'标为已读')+'</button><a class="top-link" href="#lesson-'+id+'" id="backTop">回到本讲开头 ↑</a></div><nav class="chapter-nav" aria-label="前后课文">'+(prev?'<a href="#lesson-'+prev.id+'"><small>← 上一篇 · '+esc(label(prev))+'</small><span>'+esc(prev.title)+'</span></a>':'<a href="#catalog"><small>← 返回</small><span>全课目录</span></a>')+(next?'<a href="#lesson-'+next.id+'"><small>下一篇 · '+esc(label(next))+' →</small><span>'+esc(next.title)+'</span></a>':'<a href="#catalog"><small>返回 →</small><span>全课目录</span></a>')+'</nav>'+footer();
  $('readToggle').addEventListener('click',()=>{
   state.read.has(id)?state.read.delete(id):state.read.add(id);
   $('readToggle').setAttribute('aria-pressed',String(state.read.has(id)));$('readToggle').textContent=state.read.has(id)?'✓ 已读':'标为已读';persist();renderToc($('search').value.trim());
