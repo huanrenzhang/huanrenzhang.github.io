@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="王路《情绪觉知100讲》全文阅读版。106篇课程，按12个模块整理，支持全文搜索、阅读进度，并可保存为 HTML 离线阅读。">
-<title>王路 · 情绪觉知100讲 · 阅读版</title>
+<title>王路 · 情绪觉知100讲</title>
 <style>
 :root{--bg:#faf9f5;--aside:#f0f1eb;--surface:#fffefa;--ink:#263a32;--body:#343b35;--muted:#70786e;--green:#275a49;--hover:#e3e9df;--line:#dce0d5;--accent:#a15a3f;--mark:#ffe5a4;--article-size:21px;--shadow:0 12px 55px #263a321b}
 html[data-theme="warm"]{--bg:#f3ead7;--aside:#eae1cc;--surface:#fbf3e3;--ink:#433d2c;--body:#494132;--muted:#81765f;--green:#506139;--hover:#dfdbc5;--line:#dcd0b6;--mark:#f0d58b}
@@ -51,7 +51,7 @@ article .prose{font-family:"Songti SC","Noto Serif CJK SC","STSong","Source Han 
 <div id="app">
 <header class="toolbar">
 <button class="mobile-menu" id="menuToggle" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>目录</button>
-<a href="#catalog" class="toolbar-title" id="toolbarTitle">情绪觉知 · 阅读版</a>
+<a href="#catalog" class="toolbar-title" id="toolbarTitle">情绪觉知</a>
 <div class="tools" aria-label="阅读设置">
 <button id="smaller" class="tool font-button" aria-label="缩小字号" title="缩小字号">A−</button>
 <button id="larger" class="tool font-button" aria-label="放大字号" title="放大字号">A＋</button>
@@ -147,11 +147,11 @@ function renderToc(query='') {
   $('navCount').textContent=(q?visible+' 篇匹配':'106 篇');
   $('readCount').textContent='已读 '+state.read.size+' / 106';
 }
-function footer() {return '<footer class="page-footer">王路 · 情绪觉知100讲 ｜ PDF 全文阅读版<br>正文按原课转排 · 随课留言独立折叠 · 阅读进度保存在当前浏览器</footer>';}
+function footer() {return '<footer class="page-footer">王路 · 情绪觉知100讲</footer>';}
 function renderHome() {
   state.active=null;
-  $('toolbarTitle').textContent='情绪觉知 · 阅读版';
-  document.title='王路 · 情绪觉知100讲 · 阅读版';
+  $('toolbarTitle').textContent='情绪觉知';
+  document.title='王路 · 情绪觉知100讲';
   const count=Math.round(lessons.reduce((n,l)=>n+l.characters,0)/10000);
   const last=state.lastId?byId.get(state.lastId):null;
   let groups='';
